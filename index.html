@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UE 25 de Mayo</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Open+Sans:wght@400;600&display=swap');
+        
+        :root {
+            --primary: #1e3a8a;
+            --accent: #3b82f6;
+            --light: #f8fafc;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background-color: #f8fafc;
+        }
+        
+        header {
+            background: linear-gradient(rgba(30, 58, 138, 0.95), rgba(30, 58, 138, 0.95));
+            color: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 700;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .logo span { color: #60a5fa; }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.4rem;
+            margin-bottom: 1rem;
+        }
+        
+        section {
+            padding: 90px 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 2.5rem;
+            color: var(--primary);
+        }
+        
+        .descripcion {
+            background: white;
+            padding: 60px 0;
+        }
+        
+        .descripcion p {
+            font-size: 1.15rem;
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+            text-align: justify;
+        }
+        
+        .info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .info-card {
+            background: #f0f7ff;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .gallery {
+            background: #f8fafc;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            transition: 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+        
+        .gallery-item p {
+            padding: 15px;
+            background: white;
+            margin: 0;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        footer {
+            background: #1e2937;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+        
+        .hamburger { display: none; font-size: 1.8rem; cursor: pointer; }
+        
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: var(--primary); padding: 1rem; }
+            .nav-links.active { display: flex; }
+            .hamburger { display: block; }
+            .hero-content h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">UE <span>25</span> de Mayo</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#descripcion">Nosotros</a></li>
+                <li><a href="#galeria">Galería</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">☰</div>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+        <div class="hero-content container">
+            <h1>Unidad Educativa<br>"25 de Mayo"</h1>
+            <p style="font-size: 1.5rem;">Educando con excelencia desde hace más de 35 años</p>
+        </div>
+    </section>
+
+    <!-- DESCRIPCIÓN DEL COLEGIO -->
+    <section id="descripcion" class="descripcion">
+        <div class="container">
+            <h2>Sobre Nuestro Colegio</h2>
+            <p>
+                La Unidad Educativa "25 de Mayo" es una institución educativa privada con más de 35 años de experiencia formando a niños y jóvenes en valores, disciplina y excelencia académica. 
+                Con una población estudiantil de <strong>300 alumnos</strong>, ofrecemos educación desde el nivel Inicial hasta 6° de Secundaria, distribuidos en <strong>12 cursos</strong>.
+            </p>
+            <p>
+                Nuestro compromiso es brindar una educación integral de calidad, combinando el desarrollo académico con la formación humana, deportiva y cultural. 
+                Contamos con modernas instalaciones, incluyendo una amplia <strong>cancha deportiva</strong>, laboratorios equipados y aulas confortables.
+            </p>
+            <p>
+                Impartimos <strong>13 materias</strong> entre las que destacan: Matemáticas, Biología, Física, Química, Tecnología y Técnica Especializada, Lengua y Literatura, Inglés, Historia, Geografía, Educación Física, Arte, Informática y Valores.
+            </p>
+
+            <div class="info">
+                <div class="info-card">
+                    <h3>300</h3>
+                    <p>Estudiantes</p>
+                </div>
+                <div class="info-card">
+                    <h3>12</h3>
+                    <p>Cursos</p>
+                </div>
+                <div class="info-card">
+                    <h3>13</h3>
+                    <p>Materias</p>
+                </div>
+                <div class="info-card">
+                    <h3>35+</h3>
+                    <p>Años de experiencia</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA DE 3 FOTOS -->
+    <section id="galeria" class="gallery">
+        <div class="container">
+            <h2>Galería Institucional</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="1.png" alt="Foto 1 del colegio">
+                    <p>Instalaciones del Colegio</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="2.png" alt="Foto 2 del colegio">
+                    <p>Estudiantes en Clases</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="3.png" alt="Foto 3 del colegio">
+                    <p>Cancha Deportiva</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>Unidad Educativa "25 de Mayo"</strong> • 300 Estudiantes</p>
+        <p>Formando generaciones con valores y excelencia académica</p>
+        <p>© 2026 - Todos los derechos reservados</p>
+    </footer>
+
+    <script>
+        // Menú móvil
+        document.getElementById('hamburger').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+
+        // Scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
